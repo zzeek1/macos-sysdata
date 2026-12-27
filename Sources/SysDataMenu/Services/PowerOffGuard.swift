@@ -23,6 +23,9 @@ final class PowerOffGuard: NSObject, NSApplicationDelegate {
         MainWindow.shared.showIfMenuBarIsHidden()
         MainWindow.shared.applyMenuBarIconPreference()
         MainWindow.shared.askWherePresentationBelongs()
+        if UserDefaults.standard.bool(forKey: "OpenSpaceReview"), let model = MainWindow.shared.model {
+            ReviewWindow.shared.open(model)
+        }
         NSWorkspace.shared.notificationCenter.addObserver(
             self,
             selector: #selector(workspaceWillPowerOff),

@@ -76,6 +76,7 @@ extension Recovery {
 
     static func of(_ item: StorageItem) -> Recovery {
         let id = item.id
+        if id.hasPrefix("ai-tool-") { return .gone }
 
         // Logs, temporary files and memory images: nothing reads them back.
         if id.hasPrefix("log-") || id.hasPrefix("temp-") || id == "sys-vm" {

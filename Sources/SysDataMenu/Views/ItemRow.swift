@@ -255,7 +255,24 @@ struct ItemRow: View, Equatable {
 
     @ViewBuilder
     private var breakdownView: some View {
-        if let breakdown {
+        if !item.aiParts.isEmpty {
+            ForEach(item.aiParts, id: \.url) { part in
+                Button {
+                    NSWorkspace.shared.activateFileViewerSelecting([part.url])
+                } label: {
+                    HStack {
+                        Image(systemName: "folder")
+                        Text(part.url.abbreviatedPath).lineLimit(1).truncationMode(.middle)
+                        Spacer()
+                        Text(part.bytes.byteString).monospacedDigit()
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .help(part.url.abbreviatedPath)
+            }
+        } else if let breakdown {
             if breakdown.isEmpty {
                 Text(L("Empty folder"))
                     .font(.caption)

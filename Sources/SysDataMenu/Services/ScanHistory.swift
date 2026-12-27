@@ -91,7 +91,11 @@ enum ScanHistory {
     static let maximumDeletions = 1000
 
     static var fileURL: URL {
-        let directory = URL.home("Library/Application Support/SysDataMenu")
+        if Bundle.main.bundleIdentifier == "local.sysdata.menu.ai2" {
+            return URL.home("Library/Application Support/SysDataMenuAI2/history.json")
+        }
+        let localAI = Bundle.main.bundleIdentifier == "local.sysdata.menu.ai"
+        let directory = URL.home(localAI ? "Library/Application Support/SysDataMenuAI" : "Library/Application Support/SysDataMenu")
         return directory.appending(path: "history.json")
     }
 

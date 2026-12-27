@@ -230,7 +230,10 @@ struct MenuView: View {
     }
 
     private var hasReviewItems: Bool {
-        pendingItems.contains { $0.safety == .review && !$0.action.isManual }
+        pendingItems.contains {
+            if case .trashAI = $0.action { return false }
+            return $0.safety == .review && !$0.action.isManual
+        }
     }
 
     static func deleteTitle(count: Int) -> String {
@@ -302,7 +305,9 @@ struct MenuView: View {
                 DeleteConfirmation(
                     title: confirmationTitle,
                     items: pendingItems,
-                    message: pendingDeletion.flatMap { $0.safety == .review ? nil : confirmationMessage(for: $0) },
+                    message: pendingItems.contains(where: { if case .trashAI = $0.action { return true }; return false })
+                        ? L("AI tool files always go to macOS Trash.")
+                        : pendingDeletion.flatMap { $0.safety == .review ? nil : confirmationMessage(for: $0) },
                     confirmTitle: pendingDeletion != nil ? L("Delete")
                         : archivingProject != nil ? L("Archive")
                         : Self.deleteTitle(count: model.selectedItems.count),
@@ -369,6 +374,14 @@ struct MenuView: View {
                 }
             }
             Spacer()
+            Button {
+                ReviewWindow.shared.open(model)
+            } label: {
+                Label("空间排查", systemImage: "magnifyingglass.circle")
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+            .fixedSize()
             HStack(spacing: 2) {
                 if !model.isScanning, !model.visibleItems.isEmpty {
                     // Icon-only: spelling out "Size"/"Idle longest" here cost

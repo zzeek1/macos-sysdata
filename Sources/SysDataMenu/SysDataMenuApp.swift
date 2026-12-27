@@ -7,6 +7,10 @@ enum Entry {
         // `--json` turns the binary into a scanner for scripts: no UI, the
         // full inventory on stdout, exit.
         let arguments = CommandLine.arguments
+        if arguments.count == 3, arguments[1] == "--space-review" {
+            await SpaceReview.diagnostic(arguments[2])
+            return
+        }
         if arguments.contains("--json") {
             await JSONInventory.write(to: FileHandle.standardOutput)
             return

@@ -9,6 +9,11 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 # itself carries the app's name, which is what Finder and Spotlight show.
 name="SysDataMenu"
 app_name="System Data Unpacked"
+bundle_id="local.sysdata.menu"
+if [ "${SYSDATA_LOCAL_AI:-0}" = 1 ]; then
+  app_name="System Data Unpacked AI 2"
+  bundle_id="local.sysdata.menu.ai2"
+fi
 version=$(tr -d "[:space:]" < "$root/VERSION")
 bundle="$root/build/$app_name.app"
 archive="$root/build/$name-$version.zip"
@@ -32,7 +37,12 @@ swift build "${build_flags[@]}"
 
 bin_path=$(swift build "${build_flags[@]}" --show-bin-path)
 binary="$bin_path/$name"
-rm -rf "$bundle"
+if [ "${SYSDATA_LOCAL_AI:-0}" = 1 ]; then
+  [ ! -e "$bundle" ] || { echo "Local AI build already exists: $bundle" >&2; exit 1; }
+  archive="$root/build/SysDataMenuAI-$version.zip"
+else
+  rm -rf "$bundle"
+fi
 mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"
 cp "$binary" "$bundle/Contents/MacOS/$name"
 architectures=$(lipo -archs "$binary")
@@ -89,7 +99,7 @@ cat > "$widget/Contents/Info.plist" <<WIDGET
 	<key>CFBundleExecutable</key>
 	<string>SysDataWidget</string>
 	<key>CFBundleIdentifier</key>
-	<string>local.sysdata.menu.widget</string>
+	<string>$bundle_id.widget</string>
 	<key>CFBundleName</key>
 	<string>SysDataWidget</string>
 	<key>CFBundleDisplayName</key>
@@ -126,7 +136,7 @@ cat > "$bundle/Contents/Info.plist" <<EOF
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>local.sysdata.menu</string>
+	<string>$bundle_id</string>
 	<key>CFBundleName</key>
 	<string>Unpacked</string>
 	<key>CFBundleDisplayName</key>
@@ -176,7 +186,11 @@ done
 # on every build, so grants would be forgotten each time. A real certificate
 # gives a stable identity: prefer Developer ID, then Apple Development.
 identity=${CODESIGN_IDENTITY:-}
-if [ -z "$identity" ]; then
+if [ "${SYSDATA_LOCAL_AI:-0}" = 1 ]; then
+  identity=""
+  unset NOTARY_PROFILE
+  codesign --force --sign - "$widget"
+elif [ -z "$identity" ]; then
   identities=$(security find-identity -v -p codesigning 2>/dev/null)
   for kind in "Developer ID Application" "Apple Development"; do
     # `|| true`: grep exits 1 when the kind is absent, which would abort the
@@ -195,7 +209,7 @@ if [ -n "$identity" ]; then
     --entitlements "$root/scripts/entitlements/app.entitlements" "$bundle"
   echo "Signed with: $identity"
 else
-  codesign --force --sign - "$bundle"
+  codesign --force --sign - --identifier "$bundle_id" "$bundle"
   echo "warning: no code-signing certificate found; ad-hoc signed." >&2
   echo "         Privacy grants will reset on every rebuild." >&2
 fi

@@ -103,6 +103,17 @@ enum Reclaimer {
             throw GradleCacheInUse()
         }
         switch action {
+        case .trashAI(let urls):
+            // Never fall back to deletion or privilege escalation, even when
+            // immediate deletion is enabled for other review items.
+            guard !urls.isEmpty, urls.allSatisfy({ AIToolProbe.allowsTrash($0) }) else {
+                throw CocoaError(.fileWriteNoPermission)
+            }
+            for url in urls {
+                guard AIToolProbe.allowsTrash(url) else { throw CocoaError(.fileWriteNoPermission) }
+                try FileManager.default.trashItem(at: url, resultingItemURL: nil)
+            }
+            return true
         case .removePaths(let urls):
             return try await remove(urls, toTrash: preferTrash, allowsAdministrator: allowsAdministrator)
 

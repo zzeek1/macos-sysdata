@@ -2,6 +2,386 @@
   "sourceLanguage": "en",
   "version": "1.0",
   "strings": {
+    "System-generated files": {
+      "localizations": {
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "系统生成文件"}},
+        "tr": {"stringUnit": {"state": "translated", "value": "Sistemin oluşturduğu dosyalar"}}
+      }
+    },
+    "AI tool files always go to macOS Trash.": {
+      "localizations": {
+        "zh-Hans": {"stringUnit": {"state": "translated", "value": "AI 工具文件仅移到系统废纸篓，不会直接删除。"}},
+        "tr": {"stringUnit": {"state": "translated", "value": "Yapay zekâ aracı dosyaları yalnızca macOS Çöp Sepeti’ne taşınır."}}
+      }
+    },
+    "Conversation history": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会话历史"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbet geçmişi"
+          }
+        }
+      }
+    },
+    "Archived conversations": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "归档会话"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arşivlenmiş sohbetler"
+          }
+        }
+      }
+    },
+    "Subagent history": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "子 Agent 会话"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alt ajan geçmişi"
+          }
+        }
+      }
+    },
+    "Tool results": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工具执行结果"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araç sonuçları"
+          }
+        }
+      }
+    },
+    "History database": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "历史与状态数据库"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş veritabanı"
+          }
+        }
+      }
+    },
+    "Runtime packages": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行环境"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma zamanı paketleri"
+          }
+        }
+      }
+    },
+    "Generated images": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成的图片"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üretilen görüntüler"
+          }
+        }
+      }
+    },
+    "Temporary media": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "临时媒体"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçici medya"
+          }
+        }
+      }
+    },
+    "Working drafts": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工作草稿"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma taslakları"
+          }
+        }
+      }
+    },
+    "Task files": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务文件"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görev dosyaları"
+          }
+        }
+      }
+    },
+    "Tool cache": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缓存"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araç önbelleği"
+          }
+        }
+      }
+    },
+    "Internal trash": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内部回收站"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dahili çöp sepeti"
+          }
+        }
+      }
+    },
+    "Execution logs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行日志"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma günlükleri"
+          }
+        }
+      }
+    },
+    "Settings and other data": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置及其他"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar ve diğer veriler"
+          }
+        }
+      }
+    },
+    "Check for attachments still in use. Move to Trash only.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "附件可能仍在使用。核对后仅移到废纸篓。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanılan ekleri kontrol edin. Yalnızca Çöp Sepeti’ne taşınır."
+          }
+        }
+      }
+    },
+    "Check for files you still need. Move to macOS Trash only.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先检查是否需要恢复文件。仅移到系统废纸篓。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerekli dosyaları kontrol edin. Yalnızca macOS Çöp Sepeti’ne taşınır."
+          }
+        }
+      }
+    },
+    "Quit the tool first. Move to Trash only.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先退出对应工具。仅移到废纸篓。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce aracı kapatın. Yalnızca Çöp Sepeti’ne taşınır."
+          }
+        }
+      }
+    },
+    "Required to run the tool. Manage in the original app.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行工具所需。请在原应用中管理。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araç için gerekli. Kendi uygulamasında yönetin."
+          }
+        }
+      }
+    },
+    "May contain original files or drafts. View only.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可能包含原件或草稿，仅供查看。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özgün dosya veya taslak içerebilir. Salt okunur."
+          }
+        }
+      }
+    },
+    "May include settings, sign-in data and memory. View only.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可能包含设置、登录信息和记忆，仅供查看。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayar, oturum ve bellek içerebilir. Salt okunur."
+          }
+        }
+      }
+    },
+    "May be needed to resume a task. View only.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复任务时可能需要，仅供查看。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görevi sürdürmek için gerekebilir. Salt okunur."
+          }
+        }
+      }
+    },
+    "Move %@ to macOS Trash": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 %@ 移到系统废纸篓"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ öğesini macOS Çöp Sepeti’ne taşı"
+          }
+        }
+      }
+    },
+    "Contains sign-in and sync data. Manage in the original app.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "含登录和同步数据，请在原应用中管理。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturum ve eşitleme verileri içerir. Kendi uygulamasında yönetin."
+          }
+        }
+      }
+    },
     "%@ System Data · %@ free": {
       "localizations": {
         "tr": {

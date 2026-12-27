@@ -241,6 +241,13 @@ struct AppDataProbe: StorageProbe {
     ) async -> [StorageItem] {
         let entries = root.children().filter { $0.isDirectory && !skipping.contains($0.lastPathComponent) }
         return await ProbeSupport.items(for: entries) { entry in
+            if prefix == "app-cache", entry.lastPathComponent.lowercased() == "itfs" {
+                let warning = L("Contains sign-in and sync data. Manage in the original app.")
+                return await ProbeSupport.directoryItem(
+                    id: "app-cache-\(entry.lastPathComponent)", category: .apps, name: "itfs",
+                    detail: warning, url: entry, safety: .manual, action: .manual(warning), minimumBytes: threshold
+                )
+            }
             let isProtected = protectsAppleData && Self.isAppleOwned(entry.lastPathComponent)
             return await ProbeSupport.directoryItem(
                 id: "\(prefix)-\(entry.lastPathComponent)", category: .apps,

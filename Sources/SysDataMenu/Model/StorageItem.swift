@@ -51,6 +51,7 @@ enum Safety: Sendable {
 }
 
 enum ReclaimAction: Sendable, Equatable {
+    case trashAI([URL])
     case removePaths([URL])
     case emptyDirectories([URL])
     case pruneOlderThan(URL, days: Int)
@@ -94,6 +95,8 @@ enum ReclaimAction: Sendable, Equatable {
     /// which is the one moment reading it matters.
     var plan: [String] {
         switch self {
+        case .trashAI(let urls):
+            urls.map { L("Move %@ to macOS Trash", $0.path) }
         case .removePaths(let urls):
             urls.map { L("Delete %@", $0.path) }
         case .emptyDirectories(let urls):
@@ -124,6 +127,7 @@ enum ReclaimAction: Sendable, Equatable {
     /// prompt above a batch that would ask several times.
     var needsAdministrator: Bool {
         switch self {
+        case .trashAI: false
         case .privilegedScript: true
         case .steps(let actions): actions.contains(where: \.needsAdministrator)
         default: !pathsNeedingRoot.isEmpty
@@ -150,7 +154,7 @@ enum ReclaimAction: Sendable, Equatable {
     /// Filesystem locations this action touches.
     var paths: [URL] {
         switch self {
-        case .removePaths(let urls), .emptyDirectories(let urls): urls
+        case .trashAI(let urls), .removePaths(let urls), .emptyDirectories(let urls): urls
         case .pruneOlderThan(let url, _): [url]
         case .steps(let actions): actions.flatMap(\.paths)
         case .command, .privilegedScript, .shutdownSimulators, .eraseSimulator, .manual: []
@@ -191,6 +195,7 @@ struct StorageItem: Identifiable, Sendable, Equatable {
     /// the rows it was split into as well, rather than meeting every one of
     /// them again the day the split shipped.
     let hiddenWith: String?
+    let aiParts: [AIToolProbe.Part]
 
     init(
         id: String,
@@ -205,7 +210,8 @@ struct StorageItem: Identifiable, Sendable, Equatable {
         alsoClaims: [URL] = [],
         project: URL? = nil,
         builtAt: Date? = nil,
-        hiddenWith: String? = nil
+        hiddenWith: String? = nil,
+        aiParts: [AIToolProbe.Part] = []
     ) {
         self.id = id
         self.category = category
@@ -220,6 +226,7 @@ struct StorageItem: Identifiable, Sendable, Equatable {
         self.project = project
         self.builtAt = builtAt
         self.hiddenWith = hiddenWith
+        self.aiParts = aiParts
     }
 
     /// The same item at a new size, after it was shrunk in place.
@@ -227,7 +234,7 @@ struct StorageItem: Identifiable, Sendable, Equatable {
         StorageItem(
             id: id, category: category, name: name, detail: detail, sizeBytes: bytes,
             safety: safety, action: action, revealURL: revealURL, lastModified: lastModified,
-            alsoClaims: alsoClaims, project: project, builtAt: builtAt, hiddenWith: hiddenWith
+            alsoClaims: alsoClaims, project: project, builtAt: builtAt, hiddenWith: hiddenWith, aiParts: aiParts
         )
     }
 

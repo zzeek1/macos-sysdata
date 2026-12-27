@@ -287,7 +287,7 @@ final class ScanModel {
         var probes: [any StorageProbe]
         var catchAll: @Sendable (_ claimed: [URL]) -> any StorageProbe
 
-        static let machine = ScanSources(probes: ProbeRegistry.all) { LargeFolderProbe(claimed: $0) }
+        static let machine = ScanSources(probes: ProbeRegistry.all) { ProbeRegistry.Reviewed(source: LargeFolderProbe(claimed: $0)) }
     }
 
     @ObservationIgnored var scanSources = ScanSources.machine
@@ -1514,6 +1514,7 @@ final class ScanModel {
     nonisolated static func goesToTrash(
         _ affected: [StorageItem], deletesReviewItemsImmediately: Bool, movesSafeToTrash: Bool
     ) -> Bool {
+        if case .trashAI = affected.first?.action, affected.count == 1 { return true }
         guard !affected.contains(where: { $0.category == .trash }) else { return false }
         return (!deletesReviewItemsImmediately && affected.allSatisfy { $0.safety == .review })
             || (movesSafeToTrash && affected.allSatisfy { $0.safety == .safe })

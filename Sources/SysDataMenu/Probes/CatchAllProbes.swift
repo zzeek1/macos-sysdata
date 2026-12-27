@@ -69,8 +69,6 @@ struct DeveloperToolProbe: StorageProbe {
         Known(".orbstack", "OrbStack data", "Virtual machines and containers.", .review),
         Known(".lima", "Lima virtual machines", "VM disks.", .review),
         Known(".colima", "Colima virtual machine", "VM disk.", .review),
-        Known(".claude", "Claude Code data", "Session transcripts, memory, plugins and caches. Deleting loses history.", .review, category: .ai),
-        Known(".codex", "Codex CLI data", "Sessions and caches.", .review, category: .ai),
         // Reported as unrecognised in issue #1. Named so the list says what
         // made the folder, but left at Review: these hold sessions and signed-in
         // state as often as they hold cache, and none of them is safe to delete
@@ -78,7 +76,6 @@ struct DeveloperToolProbe: StorageProbe {
         Known(".grok", "Grok CLI data", "Sessions, settings and caches. Deleting loses history.", .review, category: .ai),
         Known(".copilot", "GitHub Copilot CLI data", "Sessions, settings and caches. Deleting signs you out.", .review, category: .ai),
         Known(".kilo", "Kilo Code data", "Sessions, settings and caches. Deleting loses history.", .review, category: .ai),
-        Known(".gemini", "Gemini CLI data", "Settings and IDE support files.", .review, category: .ai),
         // Same shape as the VS Code and Cursor entries above: almost all of it
         // is installed extensions, which reinstall from the marketplace.
         Known(".antigravity-ide/extensions", "Antigravity extensions", "Installed extensions. Reinstall from the marketplace.", .review),
@@ -94,7 +91,7 @@ struct DeveloperToolProbe: StorageProbe {
 
     /// Top-level dot-folders another probe already reports.
     private static let coveredTopLevel: Set<String> = [
-        ".npm", ".cargo", ".Trash", ".android", ".gradle", ".cache",
+        ".claude", ".codex", ".gemini", ".npm", ".cargo", ".Trash", ".android", ".gradle", ".cache",
     ]
     private static let threshold = 100 * ProbeSupport.megabyte
 

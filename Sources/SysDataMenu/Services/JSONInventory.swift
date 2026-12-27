@@ -2,9 +2,15 @@ import Foundation
 
 /// Every probe the app runs, in display order. Shared by the UI and `--json`.
 enum ProbeRegistry {
-    static let all: [any StorageProbe] = [
+    struct Reviewed: StorageProbe {
+        let source: any StorageProbe
+        func probe() async -> [StorageItem] { await source.probe().map(SpaceReview.enforce) }
+    }
+
+    static let all: [any StorageProbe] = raw.map { Reviewed(source: $0) }
+    private static let raw: [any StorageProbe] = [
         SnapshotProbe(), SimulatorProbe(), RuntimeProbe(), XcodeProbe(), PackageProbe(),
-        DeveloperToolProbe(), AIModelProbe(), LogProbe(), TempProbe(), DockerProbe(), VirtualMachineProbe(),
+        DeveloperToolProbe(), AIToolProbe(), AIModelProbe(), LogProbe(), TempProbe(), DockerProbe(), VirtualMachineProbe(),
         TrashProbe(), BackupProbe(), SharedProbe(), AndroidProbe(), AppCacheProbe(), AppDataProbe(),
         ProjectProbe(), SystemProbe(), JetBrainsProbe(), UnityProbe(), SoundLibraryProbe(), ChatAppProbe(),
     ]
@@ -20,7 +26,7 @@ enum ProbeRegistry {
                 for await batch in group { collected += batch }
                 return withoutOverlaps(collected)
             }
-            return results + (await LargeFolderProbe(claimed: results.flatMap(\.claimedURLs)).probe())
+            return results + (await LargeFolderProbe(claimed: results.flatMap(\.claimedURLs)).probe()).map(SpaceReview.enforce)
         }
     }
 
